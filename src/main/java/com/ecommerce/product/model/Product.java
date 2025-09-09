@@ -1,49 +1,35 @@
 package com.ecommerce.product.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.ToString;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
-@Entity
+@Entity(name = "products")
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
-@Table(name = "products")
-@ToString
 public class Product {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long productId;
-
-    @NotBlank
-    @Size(min = 3, message = "Product name must contain atleast 3 characters")
-    private String productName;
-    private String image;
-
-    @NotBlank
-    @Size(min = 6, message = "Product description must contain atleast 6 characters")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
     private String description;
-    private Integer quantity;
-    private double price;
-    private double discount;
-    private double specialPrice;
+    private BigDecimal price;
+    private Integer stockQuantity;
+    private String category;
+    private String imageUrl;
+    private Boolean active = true;
 
-    @ManyToOne
-    @JoinColumn(name = "category_id")
-    private Category category;
+    @CreationTimestamp
+    private LocalDateTime createdAt;
 
-    @ManyToOne
-    @JoinColumn(name = "seller_id")
-    private User user;
-
-    @OneToMany(mappedBy = "product", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.EAGER)
-    private List<CartItem> products = new ArrayList<>();
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 }
